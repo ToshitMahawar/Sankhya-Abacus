@@ -31,6 +31,9 @@ navBar */
 
 
 /* Footer */
+footer{
+    width : 100%;
+}
 
 .f-info-links a{
     text-decoration: none;
