@@ -1639,6 +1639,9 @@ span{
   transition: 0.3s;
 }
 
+footer{
+    width : 100%;
+}
 .bead-upper.up {
   transform: translateY(-30px);
 }
