@@ -1639,8 +1639,13 @@ span{
   transition: 0.3s;
 }
 
-footer{
-    width : 100%;
+footer {
+  width: 100vw;
+  position: relative;
+  left: 50%;
+  right: 50%;
+  margin-left: -50vw;
+  margin-right: -50vw;
 }
 .bead-upper.up {
   transform: translateY(-30px);
