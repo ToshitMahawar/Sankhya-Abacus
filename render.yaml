@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: sankhya-abacus
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /posts
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ATLASDB_URL
+        sync: false
