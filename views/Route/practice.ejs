@@ -216,14 +216,17 @@
   </div>
   <a href="/practice/new" style="text-decoration:none;font-size:20px;color:gold; position:absolute; left:900px;">Next -></a>
 <script>
-        function checkAnswer() {
+        async function checkAnswer() {
           const correctAnswers = [
             23,10,22,14,13,19,12,23,11,29,
             17,6,18,14,23,21,9,22,7,21
           ];
 
+          const saveRequests = [];
+
           for (let i = 1; i <= 20; i++) {
-            const answer = Number(document.getElementById(`answerInput${i}`).value);
+            const answerInput = document.getElementById(`answerInput${i}`);
+            const answer = Number(answerInput.value);
             const box = document.getElementById(`questionBox${i}`);
 
             box.classList.remove("correct", "wrong");
@@ -233,6 +236,22 @@
             } else {
               box.classList.add("wrong");
             }
+
+            if (answerInput.value !== "") {
+              saveRequests.push(fetch("/answers", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                  questionId: `single-digit-${i}`,
+                  answer
+                })
+              }));
+            }
+          }
+
+          const results = await Promise.all(saveRequests);
+          if (results.some((result) => !result.ok)) {
+            alert("Some answers could not be saved. Please try submitting again.");
           }
         }
 </script>
