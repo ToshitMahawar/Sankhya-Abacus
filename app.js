@@ -10,7 +10,7 @@ const session = require("express-session");
 const flash = require("connect-flash");
 const userRouter = require("./routes/user");
 const answerRouter = require("./routes/answers");
-const connectDatabase = require("./database/connect");
+
 
 app.set("view engine","ejs");
 app.set("views",path.join(__dirname,"views"));
@@ -83,15 +83,4 @@ app.get("/Abacus/Sankhya",(req,res)=>{
     res.render("Route/Sankhya.ejs");
 });
 
-connectDatabase()
-  .then(() => {
-    const port = process.env.PORT || 8080;
-    app.listen(port, "0.0.0.0", () => {
-      console.log(`Server running on port ${port}`);
-    });
-  })
-  .catch((error) => {
-    console.error("Error connecting to MongoDB:", error);
-    process.exitCode = 1;
-  });
 
